@@ -20,10 +20,6 @@ When('user enter login page', async function () {
     console.log('user enter login details');
 });
 
-Then('user enter valid username and password', function () {
-    console.log('user enter valid username and password');
-});
-
 Then('Click on login button', function () {
     console.log('Click on login button');
 });

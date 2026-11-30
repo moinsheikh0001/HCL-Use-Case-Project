@@ -11,6 +11,19 @@ You should run the command from HCL Use Case project folder:
 npm test
 ```
 
+To run tests with a specific tag:
+
+```bash
+npm test -- --tags "@registration"
+```
+
+For parallel execution:
+
+```bash
+npm test -- --parallel 2
+```
+
+
 ## Project Structure
 
 - **Features**: Store BDD scenarios in Gherkin `.feature` files under the `features` directory. Each scenario describes behavior using `Given`, `When`, and `Then` steps.

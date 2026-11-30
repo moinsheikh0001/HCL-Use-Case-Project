@@ -1,6 +1,6 @@
 {
     "default": {
-        "dryrun": true,
+        "dryrun": false,
         "formatoption": {
             "snippetInterface": "async-await"
         },

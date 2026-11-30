@@ -12,7 +12,7 @@
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
-    "test": "cucumber-js test"
+    "test": "cucumber-js"
   },
   "devDependencies": {
     "@cucumber/cucumber": "^13.3.0",

@@ -26,9 +26,9 @@ export default class LoginPage {
     async loginToApp() {
         await this.page.waitForTimeout(5000);
         await this.locators.accountMenuButton.click();
-        await this.page.waitForTimeout(15000);
+        await this.page.waitForTimeout(5000);
         await this.locators.loginMenuItem.click();
-        await this.page.waitForTimeout(15000);
+        await this.page.waitForTimeout(5000);
         await expect(this.locators.loginHeading).toContainText("Login");
 
         
