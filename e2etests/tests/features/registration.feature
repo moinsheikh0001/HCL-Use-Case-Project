@@ -9,4 +9,4 @@ Feature: Verify Registration Page
         And user select security question
         And user enter answer for security question
         And user click on register button
-        # Then Registration Should be successfull
+        # Then Registration Should be successfulll
