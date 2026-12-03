@@ -1,5 +1,6 @@
 import { expect, Page } from "@playwright/test";
 import testData = require("../../../test_data.json");
+import { click, fill } from "../../utils/actions";
 import { createRegistrationPageLocators } from "./registrationpagelocator";
 
 export default class RegistrationPage {
@@ -12,8 +13,8 @@ export default class RegistrationPage {
     }
 
     async clickNotYetCustomerLink() {
-        await this.locators.notYetCustomerlink.click();
-        await expect(this.locators.userRegistrationHeading).toBeVisible();
+    await click(this.locators.notYetCustomerlink);
+    await expect(this.locators.userRegistrationHeading).toBeVisible();
     }
 
     async enterValidUsernameAndPassword() {

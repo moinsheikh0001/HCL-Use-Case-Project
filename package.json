@@ -15,12 +15,12 @@
     "test": "cucumber-js"
   },
   "devDependencies": {
-    "@cucumber/cucumber": "^13.3.0",
-    "@playwright/test": "^1.65.1",
-    "@types/node": "^26.6.6",
-    "cucumber-html-reporter": "^7.2.0",
-    "dotenv": "^18.0.10",
-    "ts-node": "^10.9.2",
-    "typescript": "^5.9.3"
+    "@cucumber/cucumber": "13.3.0",
+    "@playwright/test": "1.65.1",
+    "@types/node": "26.6.6", 
+    "cucumber-html-reporter": "7.2.0",
+    "dotenv": "18.0.10",
+    "ts-node": "10.9.2",
+    "typescript": "5.9.3"
   }
 }
