@@ -19,7 +19,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 22.12.0
           cache: npm
 
       - name: Install dependencies
@@ -58,6 +58,11 @@ jobs:
           NODE
 
       - name: Run Cucumber tests
+        env:
+          BASE_URL: ${{ vars.BASE_URL }}
+          EMAIL: ${{ secrets.TEST_EMAIL }}
+          PASSWORD: ${{ secrets.TEST_PASSWORD }}
+          SECURITY_ANSWER: ${{ secrets.TEST_SECURITY_ANSWER }}
         run: |
           CONFIG_PATH=$(realpath --relative-to="$PWD" "$RUNNER_TEMP/cucumber-ci.json")
           npx cucumber-js --config "$CONFIG_PATH"

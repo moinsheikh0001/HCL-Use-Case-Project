@@ -1,6 +1,6 @@
 import { expect, Page } from "@playwright/test";
-import testData = require("../../../test_data.json");
 import { click, fill } from "../../utils/actions";
+import { requiredEnv } from "../../utils/environment";
 import { createRegistrationPageLocators } from "./registrationpagelocator";
 
 export default class RegistrationPage {
@@ -18,20 +18,21 @@ export default class RegistrationPage {
     }
 
     async enterValidUsernameAndPassword() {
-        await this.page.waitForTimeout(7000);
-        await this.locators.emailInput.click();
-        await this.locators.emailInput.fill(testData.Email);
-        await this.locators.passwordInput.fill(testData.Password);
-        await this.locators.repeatPasswordInput.fill(testData.Password);
+        const email = requiredEnv("EMAIL");
+        const password = requiredEnv("PASSWORD");
+        await fill(this.locators.emailInput, email);
+        await fill(this.locators.passwordInput, password);
+        await fill(this.locators.repeatPasswordInput, password);
     }
 
     async selectSecurityQuestion() {
         await this.locators.securityQuestionDropdown.click();
+        await expect(this.locators.securityQuestionOption).toBeVisible();
         await this.locators.securityQuestionOption.click();
     }
 
     async enterSecurityAnswer() {
-        await this.locators.securityAnswerInput.fill(testData.Security_Answer);
+        await fill(this.locators.securityAnswerInput, requiredEnv("SECURITY_ANSWER"));
     }
 
     async clickRegisterButton() {

@@ -2,7 +2,7 @@ Feature: Verify Registration Page
 
     @registration
     Scenario: Verify user should able to register successfully
-        Given User launch the Juice Shop application
+        Given User is on main page
         When user enter login page
         And user click on not yet a customer link
         And user enter valid username and password
