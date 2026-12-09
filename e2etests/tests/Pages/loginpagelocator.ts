@@ -7,4 +7,7 @@ export const createLoginPageLocators = (page: Page) => ({
     loginMenuItem: page.getByRole("menuitem", { name: "Go to login page", exact: true })
         .getByText("Login", { exact: true }),
     loginHeading: page.getByRole("heading", { name: "Login", exact: true }),
+    emailInput: page.locator("#email"),
+    passwordInput: page.locator("#password"),
+    loginButton: page.locator("#loginButton"),
 });

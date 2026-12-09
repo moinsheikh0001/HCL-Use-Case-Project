@@ -1,7 +1,7 @@
 
 import cucumber = require("@cucumber/cucumber");
 import { Browser, BrowserContext, Page, chromium } from "@playwright/test";
-const { Given, When, Then, Before, After, setDefaultTimeout } = cucumber;
+const { Before, After, setDefaultTimeout } = cucumber;
 
 setDefaultTimeout(60_000);
 
@@ -23,4 +23,4 @@ After(async function () {
 
 export function getPage(): Page | undefined {
   return page;
-} 
+}
