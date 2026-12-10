@@ -23,6 +23,16 @@ For parallel execution:
 npm test -- --parallel 2
 ```
 
+## Run Tests with Docker
+
+The project tests are packaged in the `hcl-use-case-project-tests` Docker image, so they can be run in a container without installing the test dependencies locally. Run:
+
+```bash
+docker run --rm hcl-use-case-project-tests
+```
+
+The `--rm` option removes the container after the test run completes.
+
 
 ## Project Structure
 
