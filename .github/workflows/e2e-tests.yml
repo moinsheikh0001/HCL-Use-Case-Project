@@ -39,7 +39,8 @@ jobs:
           delete profile.dryrun;
           delete profile.formatoption;
           profile.dryRun = false;
-          profile.format = ['progress'];
+          profile.format = ['progress', ['html', 'reports/cucumber-report.html']];
+          fs.mkdirSync('reports', { recursive: true });
           fs.writeFileSync(
             path.join(process.env.RUNNER_TEMP, 'cucumber-ci.json'),
             JSON.stringify(config)
@@ -66,3 +67,14 @@ jobs:
         run: |
           CONFIG_PATH=$(realpath --relative-to="$PWD" "$RUNNER_TEMP/cucumber-ci.json")
           npx cucumber-js --config "$CONFIG_PATH"
+
+      - name: Upload Cucumber report and failure screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-test-results
+          path: |
+            reports/cucumber-report.html
+            reports/screenshots/
+          if-no-files-found: warn
+          retention-days: 14

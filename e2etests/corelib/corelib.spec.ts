@@ -1,7 +1,10 @@
 
 import cucumber = require("@cucumber/cucumber");
 import { Browser, BrowserContext, Page, chromium } from "@playwright/test";
-const { Before, After, setDefaultTimeout } = cucumber;
+import { randomUUID } from "node:crypto";
+import { mkdir, writeFile } from "node:fs/promises";
+import path from "node:path";
+const { Before, After, AfterStep, setDefaultTimeout } = cucumber;
 
 setDefaultTimeout(60_000);
 
@@ -22,6 +25,21 @@ After(async function () {
     await browser.close();
     browser = undefined;
   }
+});
+
+AfterStep(async function ({ result }) {
+  if (result.status !== "FAILED" || !page) {
+    return;
+  }
+
+  const screenshot = await page.screenshot({
+    fullPage: true,
+    mask: [page.locator("input")],
+  });
+  const screenshotDirectory = path.resolve("reports", "screenshots");
+  await mkdir(screenshotDirectory, { recursive: true });
+  await writeFile(path.join(screenshotDirectory, `${randomUUID()}.png`), screenshot);
+  await this.attach(screenshot, "image/png");
 });
 
 export function getPage(): Page | undefined {

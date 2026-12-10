@@ -33,6 +33,8 @@ docker run --rm hcl-use-case-project-tests
 
 The `--rm` option removes the container after the test run completes.
 
+The GitHub Actions workflow generates a Cucumber HTML report and uploads it with any failure screenshots as the `e2e-test-results` artifact on each run.
+
 
 ## Project Structure
 
