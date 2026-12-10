@@ -1,6 +1,6 @@
 import { Page } from "@playwright/test";
-import { getPage } from "../../corelib/corelib.spec";
 import { expect } from "@playwright/test";
+import { requiredEnv } from "../../utils/environment";
 import { createLoginPageLocators } from "./loginpagelocator";
 
 export default class LoginPage {
@@ -14,11 +14,7 @@ export default class LoginPage {
     }
 
     async goToLoginPage() {
-
-        if (!getPage()) {
-            throw new Error('Page is not initialized');
-        }
-        await this.page.goto('https://preview.owasp-juice.shop/#/');
+        await this.page.goto(requiredEnv("BASE_URL"));
         await this.locators.dismissButton.click();
         console.log('User is on Home Page');
     }
@@ -31,6 +27,14 @@ export default class LoginPage {
         await this.page.waitForTimeout(5000);
         await expect(this.locators.loginHeading).toContainText("Login");
 
-        
+    }
+
+    async enterCredentials(email: string, password: string) {
+        await this.locators.emailInput.fill(email);
+        await this.locators.passwordInput.fill(password);
+    }
+
+    async clickLoginButton() {
+        await this.locators.loginButton.click();
     }
 }

@@ -2,3 +2,4 @@
 reports/cucumber-report.html/
 package-lock.json/
 package.json/
+e2etests/env/*.env
