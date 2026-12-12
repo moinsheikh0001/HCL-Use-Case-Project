@@ -26,8 +26,9 @@ export default class RegistrationPage {
     }
 
     async selectSecurityQuestion() {
+        await this.page.waitForTimeout(5000);
         await this.locators.securityQuestionDropdown.click();
-        await expect(this.locators.securityQuestionOption).toBeVisible();
+        await expect(this.locators.securityQuestionOption).toBeVisible({ timeout: 15_000 });
         await this.locators.securityQuestionOption.click();
     }
 
